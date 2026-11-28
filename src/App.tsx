@@ -26,7 +26,12 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.locale = locale;
-    document.documentElement.lang = locale === 'en' ? 'en' : locale;
+    document.documentElement.lang = locale;
+    document.title = translate(
+      'ui.app.title',
+      'Flowery Editor - DELTARUNE Save Editor',
+      locale,
+    );
   }, [locale]);
 
   useEffect(() => {

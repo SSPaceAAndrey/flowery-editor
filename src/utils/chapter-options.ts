@@ -21,7 +21,6 @@ import {
 
 const partySlotOptionsCache = new Map<string, SelectItem[]>();
 const chapterFlagSetCache = new Map<ChapterIndex, Set<FlagIndex>>();
-const plotOptionsCache = new Map<ChapterIndex, SelectItem[]>();
 
 export function unusedLast(items: SelectItem[]): SelectItem[] {
   return [
@@ -198,18 +197,12 @@ export function getPartySlotBaseOptions(
 }
 
 export function getChapterPlotOptions(chapter: ChapterIndex): SelectItem[] {
-  const cached = plotOptionsCache.get(chapter);
-  if (cached) return cached;
-
-  const items = getChapterPlotPointValues(chapter).map((value) => {
+  return getChapterPlotPointValues(chapter).map((value) => {
     const meta = getChapterPlotPointMeta(chapter, value);
     return {
       id: value.toString(),
-      label: formatPlotPointLabel(value, meta),
+      label: formatPlotPointLabel(chapter, value, meta),
       value,
     };
   });
-
-  plotOptionsCache.set(chapter, items);
-  return items;
 }

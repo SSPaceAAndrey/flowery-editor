@@ -277,9 +277,10 @@ export function HomeOverview() {
             )}
           >
             <p>
-              Rooms without a save point are not expected to be the starting
-              point after loading save (or even being accessed at all), so
-              issues may occur.
+              {t(
+                'ui.home.unsafeRoomHelp',
+                'Rooms without a save point are not expected to be the starting point after loading save (or even being accessed at all), so issues may occur.',
+              )}
             </p>
           </HelpTip>
         </InlineGroup>
@@ -296,8 +297,10 @@ export function HomeOverview() {
             title={t('ui.home.showDogcheckedRooms', 'Show dogchecked rooms')}
           >
             <p>
-              Dogchecked rooms are not valid load targets and may send the
-              player to the dogcheck screen when the save is loaded.
+              {t(
+                'ui.home.dogcheckHelp',
+                'Dogchecked rooms are not valid load targets and may send the player to the dogcheck screen when the save is loaded.',
+              )}
             </p>
           </HelpTip>
         </InlineGroup>
@@ -320,10 +323,15 @@ export function HomeOverview() {
             )}
           >
             <p>
-              Enter any plot point value directly instead of selecting from the
-              known chapter list.{' '}
+              {t(
+                'ui.home.manualPlotHelp',
+                'Enter any plot point value directly instead of selecting from the known chapter list.',
+              )}{' '}
               <span className="ui-danger font-bold">
-                Invalid values may cause issues when loading the save.
+                {t(
+                  'ui.home.manualPlotWarning',
+                  'Invalid values may cause issues when loading the save.',
+                )}
               </span>
             </p>
           </HelpTip>

@@ -1,4 +1,4 @@
-import { useUi, type UiLocale } from '@store';
+import { useSave, useUi, type UiLocale } from '@store';
 import {
   ARMORS,
   ARMORS_META,
@@ -30,6 +30,8 @@ import {
   FLAG_BITFIELDS_META,
   type FlagBitfieldId,
 } from '@data';
+import { isRussianGameTranslation } from './russian-game-translations';
+import type { RussianGameTranslation } from './russian-game-translations';
 
 export const SUPPORTED_LOCALES = {
   en: {
@@ -39,6 +41,10 @@ export const SUPPORTED_LOCALES = {
   ko: {
     displayName: 'Korean',
     flag: 'kr',
+  },
+  ru: {
+    displayName: 'Русский',
+    flag: 'ru',
   },
   it: {
     displayName: 'Italian',
@@ -59,7 +65,13 @@ const LOCALE_LOADERS: Record<
 > = {
   ko: () => import('./locales/ko.json'),
   it: () => import('./locales/it.json'),
+  ru: () => import('./locales/ru.json'),
 };
+
+type GameTranslations = Partial<
+  Record<RussianGameTranslation, Partial<Record<number, TranslationDictionary>>>
+>;
+let russianGameTerms: GameTranslations = {};
 
 const TRANSLATIONS: Partial<Record<LoadableLocale, TranslationDictionary>> = {};
 
@@ -443,7 +455,7 @@ const UI_FALLBACKS: TranslationDictionary = {
   'ui.home.unreversible': 'This action cannot be reversed!',
   'ui.home.welcomeTitle': 'Welcome',
   'ui.home.welcomeDescription':
-    'Tenna Editor is a powerful tool for editing DELTARUNE save files.',
+    'Flowery Editor is a powerful tool for editing DELTARUNE save files.',
   'ui.home.welcomeGettingStarted':
     'To get started, click the area below or click the upload button in the top-right corner.',
   'ui.home.backupReminder':
@@ -465,9 +477,9 @@ const UI_FALLBACKS: TranslationDictionary = {
   'ui.home.deltaportNoteSuffix': 'your saves are located at',
   'ui.home.compatibility': 'Compatibility',
   'ui.home.compatibilityDescription':
-    'Tenna Editor is compatible with DELTARUNE Chapter 1-5 save files from PC platforms and already-exported console save containers.',
+    'Flowery Editor is compatible with DELTARUNE Chapter 1-5 save files from PC platforms and already-exported console save containers.',
   'ui.home.consoleCompatibilityDescription':
-    'Console save containers (Nintendo Switch, PS4, PS5) are experimental and require an already-exported {fileName}. Tenna Editor cannot extract or restore saves on hardware.',
+    'Console save containers (Nintendo Switch, PS4, PS5) are experimental and require an already-exported {fileName}. Flowery Editor cannot extract or restore saves on hardware.',
   'ui.home.platformPcWindows': 'PC (Windows)',
   'ui.home.platformMac': 'Mac',
   'ui.home.platformLinuxProton': 'Linux (through Steam Proton)',
@@ -652,12 +664,13 @@ const UI_FALLBACKS: TranslationDictionary = {
   'ui.about.privacyLocal':
     'We don’t collect or store anything about you. All data is processed on-device and never sent anywhere.',
   'ui.about.cloudflarePrivacy':
-    'Tenna Editor is hosted on Cloudflare, which may collect some of your personal data.',
+    'When Flowery Editor is hosted on Cloudflare, the hosting provider may collect some of your personal data.',
   'ui.about.cloudflarePrivacyLink':
     "Click here to read Cloudflare's privacy policy and GDPR/HIPAA compliance info.",
   'ui.about.sourceCode': 'Source Code',
+  'ui.about.forkedFrom': 'This project is a fork of',
   'ui.about.sourceCodeDescription':
-    'The source code of Tenna Editor is available on {host}',
+    'The source code of Flowery Editor is available on {host}',
   'ui.about.contributors': 'Contributors',
   'ui.about.buildInfo': 'Build Info',
   'ui.about.buildId': 'ID: {value}',
@@ -676,9 +689,9 @@ const UI_FALLBACKS: TranslationDictionary = {
     "Flowey's Time Machine - for being another inspiration.",
   'ui.about.specialThanksFloweySuffix': ' - for being another inspiration.',
   'ui.about.specialThanksJacky':
-    "Jacky720's \"Flowey's Time Machine\" fork - for save data research and references that helped with a lot of Tenna Editor's data mapping.",
+    "Jacky720's \"Flowey's Time Machine\" fork - for save data research and references that helped with a lot of Flowery Editor's data mapping.",
   'ui.about.specialThanksJackySuffix':
-    " - for save data research and references that helped with a lot of Tenna Editor's data mapping.",
+    " - for save data research and references that helped with a lot of Flowery Editor's data mapping.",
   'ui.about.specialThanksWiki':
     'DELTARUNE Wiki - for much useful information that sped up the process of building this project significantly.',
   'ui.about.specialThanksWikiSuffix':
@@ -824,14 +837,52 @@ export function translate(
   key: string,
   fallback: string,
   locale: Locale = useUi.getState().ui.locale,
+  chapter: number = useSave.getState().save?.meta.chapter ?? 1,
+  gameTranslation = useUi.getState().ui.russianGameTranslation ?? 'basic',
 ) {
   if (locale === 'en') return fallback;
-  return TRANSLATIONS[locale]?.[key] ?? fallback;
+  if (locale !== 'ru') return TRANSLATIONS[locale]?.[key] ?? fallback;
+
+  const edition = isRussianGameTranslation(gameTranslation)
+    ? gameTranslation
+    : 'basic';
+  const gameTerm = russianGameTerms[edition]?.[chapter]?.[key];
+  if (gameTerm !== undefined) return gameTerm;
+
+  if (edition === 'English' || edition === 'Japanese') {
+    if (
+      /^(items|characters|characterTitles|enemies|rooms|spells|chapters|equipmentAbilities)\./.test(
+        key,
+      )
+    ) {
+      return fallback;
+    }
+  } else {
+    const tableTerm = russianGameTerms.basic?.[chapter]?.[key];
+    if (tableTerm !== undefined) return tableTerm;
+  }
+
+  return TRANSLATIONS.ru?.[key] ?? fallback;
+}
+
+export function translateGameName(
+  keyPrefix: string | undefined,
+  name: string,
+  chapter?: number,
+) {
+  return keyPrefix
+    ? translate(`${keyPrefix}.displayName`, name, undefined, chapter)
+    : name;
 }
 
 export async function loadLocale(locale: Locale) {
   if (locale === 'en' || TRANSLATIONS[locale]) return;
-  TRANSLATIONS[locale] = (await LOCALE_LOADERS[locale]()).default;
+  const [dictionary, gameTerms] = await Promise.all([
+    LOCALE_LOADERS[locale](),
+    locale === 'ru' ? import('./locales/ru-game.json') : undefined,
+  ]);
+  if (gameTerms) russianGameTerms = gameTerms.default;
+  TRANSLATIONS[locale] = dictionary.default;
 }
 
 export function loadAllLocales() {
@@ -848,10 +899,13 @@ export function formatTranslation(template: string, values: TranslationValues) {
 
 export function useTranslation() {
   const locale = useUi((s) => s.ui.locale);
+  const gameTranslation = useUi((s) => s.ui.russianGameTranslation ?? 'basic');
+  const chapter = useSave((s) => s.save?.meta.chapter ?? 1);
 
   return {
     locale,
-    t: (key: string, fallback: string) => translate(key, fallback, locale),
+    t: (key: string, fallback: string) =>
+      translate(key, fallback, locale, chapter, gameTranslation),
   };
 }
 
@@ -969,11 +1023,14 @@ export function getWeaponTranslationKeyPrefix(id: number) {
 }
 
 export function getLocaleTranslationStats(locale: Locale) {
-  const total = Object.keys(SOURCE_TRANSLATIONS).length;
+  const sourceEntries = Object.entries(SOURCE_TRANSLATIONS).filter(([, text]) =>
+    text.trim(),
+  );
+  const total = sourceEntries.length;
   if (locale === 'en') return { translated: total, total, percentage: 100 };
 
   const dictionary = TRANSLATIONS[locale] ?? {};
-  const translated = Object.entries(SOURCE_TRANSLATIONS).filter(
+  const translated = sourceEntries.filter(
     ([key, fallback]) =>
       dictionary[key] !== undefined &&
       dictionary[key].trim() !== '' &&

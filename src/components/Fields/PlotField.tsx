@@ -6,7 +6,6 @@ import {
 } from '@components';
 import { useSave } from '@store';
 import { getChapterPlotOptions, getPlotPointLabel } from '@utils';
-import { useMemo } from 'react';
 import { useTranslation } from '../../i18n';
 
 interface PlotFieldProps {
@@ -25,7 +24,7 @@ export function PlotField({
   const chapter = useSave((s) => s.save?.meta.chapter) || 1;
   const updateSave = useSave((s) => s.updateSave);
 
-  const items = useMemo(() => {
+  const items = (() => {
     const options = getChapterPlotOptions(chapter);
     if (options.some((item) => item.value === plot)) return options;
 
@@ -37,7 +36,7 @@ export function PlotField({
         value: plot,
       },
     ];
-  }, [chapter, plot]);
+  })();
 
   function onChange(item: SelectItem | null) {
     if (item?.value !== undefined && item.value !== null) {
@@ -51,9 +50,10 @@ export function PlotField({
 
   const selectedItem = items.find((item) => item.value === plot) ?? null;
 
-  const description = `
-  Sets the current story progress point for this chapter.
-  `;
+  const description = t(
+    'ui.field.plotDescription',
+    'Sets the current story progress point for this chapter.',
+  );
 
   return (
     <FieldWrapper

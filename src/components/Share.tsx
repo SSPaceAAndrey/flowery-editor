@@ -16,6 +16,8 @@ import {
 import {
   getChapterTranslationKeyPrefix,
   translateMeta,
+  getRoomTranslationKeyPrefix,
+  translateGameName,
   useTranslation,
 } from '../i18n';
 import { Button } from './Button';
@@ -195,7 +197,13 @@ export function Share({ isOpen, setOpen }: ShareProps) {
               </Detail>
 
               <Detail label={t('ui.share.room', 'Room')} wrap>
-                {roomMeta?.displayName ?? save.room}
+                {roomMeta
+                  ? translateGameName(
+                      getRoomTranslationKeyPrefix(save.room),
+                      roomMeta.displayName,
+                      save.meta.chapter,
+                    )
+                  : save.room}
               </Detail>
               <Detail label={t('ui.share.plot', 'Plot')} wrap>
                 {plotLabel || save.plot}

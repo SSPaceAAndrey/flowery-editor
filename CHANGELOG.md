@@ -7,7 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Rebranded the fork as Flowery Editor with a gold accent and a new flower logo.
+
 ## [0.17.0] - 2026-11-19
+
+This release and all earlier entries are inherited from the [upstream project](https://github.com/tennaproject/tenna-editor).
 
 This release redesigns the Party and Light World pages, adding sprite previews to the Vessel, Thrash Machine, and Thrash Fit dropdowns. Previous designs didn't work well with the addition of more features. I am also looking to improve the UI in future releases.
 
@@ -119,7 +125,7 @@ This release significantly changes the UI. Equipment stats and item information 
 
 ## [0.12.0] - 2026-07-18
 
-**Sorry to keep you waiting!** This is one of the biggest Tenna Editor updates so far, with major improvements across Chapter 5 editing, save management, and localization.
+**Sorry to keep you waiting!** This is one of the biggest the original editor updates so far, with major improvements across Chapter 5 editing, save management, and localization.
 
 ### Chapter 5
 
@@ -127,7 +133,7 @@ Chapter 5 support has grown significantly. The Story tab now covers most useful 
 
 ### Save import and export
 
-This release introduces an entirely new, experimental import and export workflow. Tenna Editor can now work with Nintendo Switch `deltarune.sav` containers, import several PC saves from individual files, folders, or ZIP archives, let you review them before they are added, and export multiple saves together. `dr.ini` metadata can be preserved or generated automatically for both PC and Switch exports.
+This release introduces an entirely new, experimental import and export workflow. the original editor can now work with Nintendo Switch `deltarune.sav` containers, import several PC saves from individual files, folders, or ZIP archives, let you review them before they are added, and export multiple saves together. `dr.ini` metadata can be preserved or generated automatically for both PC and Switch exports.
 
 This should make moving and converting larger collections of saves much less tedious. Because these features handle many different file and archive layouts, please report anything that does not import or export as expected.
 
@@ -137,7 +143,7 @@ This release also introduces a new localization system. Interface text and edito
 
 ### Thank you
 
-A huge thank you to [Xanderrock98](https://github.com/Xanderrock98) for the massive expansion of Chapter 5 flags and Story sections, [newhajinyoon](https://github.com/newhajinyoon) and [lori2012real](https://github.com/lori2012real) for the extensive Korean and Italian translation work, and [Araraura](https://github.com/Araraura) for improving the Flags page. Their work helped turn this into one of the largest and most complete Tenna Editor releases so far.
+A huge thank you to [Xanderrock98](https://github.com/Xanderrock98) for the massive expansion of Chapter 5 flags and Story sections, [newhajinyoon](https://github.com/newhajinyoon) and [lori2012real](https://github.com/lori2012real) for the extensive Korean and Italian translation work, and [Araraura](https://github.com/Araraura) for improving the Flags page. Their work helped turn this into one of the largest and most complete the original editor releases so far.
 
 A special thank you to <span class="text-red">maxdefolsch</span> and [mc-intosh](https://github.com/McMistrzYT) for researching, identifying, and documenting flags. Their work - especially maxdefolsch's extensive research was essential to improving the accuracy and coverage of the editor's flag data.
 

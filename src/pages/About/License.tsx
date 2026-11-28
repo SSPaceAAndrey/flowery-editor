@@ -23,7 +23,7 @@ freely, subject to the following restrictions:
 
 Name And Branding Notice
 
-The "Tenna Editor" name, logo, icons, and branding assets are not covered by the zlib License and remain reserved by the author. They may not be used to brand other instances or derivatives of this project. Forks and rehosted copies must use their own name and branding, must not misrepresent the origin of the software, and must be plainly marked as altered versions. The official instance is available at https://tennaproject.com. See BRANDING.md in the source repository for details.
+Flowery Editor is a fork of Tenna Editor. The original project’s name and branding assets remain reserved by their author. See BRANDING.md for details.
 
 DELTARUNE™ Assets Notice
 
@@ -33,13 +33,31 @@ If you redistribute this project, please ensure that this notice is preserved an
 ` as const;
 
 export function AboutLicense() {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
 
   return (
     <div className="page">
       <Section>
         <Card className="p-6">
           <Heading level={3}>{t('ui.about.license', 'License')}</Heading>
+          {locale === 'ru' && (
+            <div className="mt-4 space-y-3 text-text-2">
+              <p>
+                Лицензия zlib разрешает использовать, изменять и распространять
+                этот код, в том числе в коммерческих целях. Авторы предоставляют
+                код без гарантий и не отвечают за ущерб от его использования.
+              </p>
+              <p>
+                Нельзя искажать происхождение программы. Изменённые версии нужно
+                явно помечать, а текст лицензии сохранять в исходном коде.
+              </p>
+              <p>
+                Название и оформление исходного проекта принадлежат его автору.
+                Права на материалы DELTARUNE принадлежат Тоби Фоксу.
+              </p>
+              <p>Оригинальный текст лицензии</p>
+            </div>
+          )}
           <code className="px-6 py-6 block">
             <pre className="font-mono whitespace-pre-wrap text-text-2">
               {LICENSE}

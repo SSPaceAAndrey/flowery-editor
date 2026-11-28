@@ -1,3 +1,4 @@
+import { formatTranslation, useTranslation } from '@i18n';
 import { formatLocalDateTime } from '@utils/format-date';
 import { extractGamePayload } from '@utils/save-baseline';
 import { computeSaveDiff } from '@utils/save-diff';
@@ -38,6 +39,7 @@ export function DownloadChanges({
   className,
   fill = false,
 }: DownloadChangesProps) {
+  const { t } = useTranslation();
   const save = useSave((s) => s.save);
   const baseline = useSave((s) => s.save?.meta.baseline);
 
@@ -55,20 +57,28 @@ export function DownloadChanges({
   if (!baseline) {
     return (
       <div className="ui-panel-muted">
-        No baseline yet. Upload or download this save once to start tracking
-        changes.
+        {t(
+          'ui.diff.noBaseline',
+          'No baseline yet. Upload or download this save once to start tracking changes.',
+        )}
       </div>
     );
   }
 
   const capturedAt = formatLocalDateTime(baseline.capturedAt);
-  const sourceLabel = baseline.source === 'upload' ? 'upload' : 'download';
+  const sourceLabel =
+    baseline.source === 'upload'
+      ? t('ui.diff.upload', 'upload')
+      : t('ui.diff.download', 'download');
 
   if (!diff || diff.totalChanges === 0) {
     return (
       <div className="flex flex-col gap-2">
         <p className="ui-prose-muted">
-          No changes since last {sourceLabel} on {capturedAt}.
+          {formatTranslation(
+            t('ui.diff.noChanges', 'No changes since last {source} on {date}.'),
+            { source: sourceLabel, date: capturedAt },
+          )}
         </p>
       </div>
     );
@@ -83,8 +93,18 @@ export function DownloadChanges({
       )}
     >
       <p className="ui-prose-muted shrink-0">
-        {diff.totalChanges} change{diff.totalChanges === 1 ? '' : 's'} since
-        last {sourceLabel} on {capturedAt}
+        {formatTranslation(
+          diff.totalChanges === 1
+            ? t(
+                'ui.diff.oneChange',
+                '{count} change since last {source} on {date}',
+              )
+            : t(
+                'ui.diff.changes',
+                '{count} changes since last {source} on {date}',
+              ),
+          { count: diff.totalChanges, source: sourceLabel, date: capturedAt },
+        )}
       </p>
       <div
         className={mergeClass(

@@ -44,7 +44,7 @@ export async function downloadAppdata(filename?: string) {
   const json = serializeAppdata(data);
   const blob = new Blob([json], { type: 'application/json' });
   const timestamp = data.createdAt.toISOString().replace(/[:.]/g, '-');
-  const name = filename ?? `tenna-editor-appdata-${timestamp}.json`;
+  const name = filename ?? `flowery-editor-appdata-${timestamp}.json`;
 
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -70,7 +70,7 @@ export async function exportAllSaves(): Promise<void> {
   const data = {
     version: 1,
     exportedAt: new Date().toISOString(),
-    editor: 'tenna-editor',
+    editor: 'flowery-editor',
     saves,
   };
 
@@ -81,7 +81,7 @@ export async function exportAllSaves(): Promise<void> {
   const a = document.createElement('a');
   const date = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `tenna-backup-${date}.json`;
+  a.download = `flowery-backup-${date}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

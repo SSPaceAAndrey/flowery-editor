@@ -1,3 +1,15 @@
+import {
+  getArmorTranslationKeyPrefix,
+  getCharacterTranslationKeyPrefix,
+  getConsumableTranslationKeyPrefix,
+  getFlagTranslationKeyPrefix,
+  getItemTranslationKeyPrefix,
+  getRoomTranslationKeyPrefix,
+  getSpellTranslationKeyPrefix,
+  getWeaponTranslationKeyPrefix,
+  translate,
+  translateGameName,
+} from '@i18n';
 import { resolveSpellEntry, resolveKeyItemEntry } from './resolve-game-data';
 import {
   ARMORS,
@@ -125,7 +137,11 @@ function formatFlagValue(
 
   if (valueType === 'map' && valueRules?.map) {
     const key = String(raw);
-    return valueRules.map[key as unknown as number] ?? formatPrimitive(raw);
+    const label = valueRules.map[key as unknown as number];
+    const prefix = getFlagTranslationKeyPrefix(flag);
+    return label !== undefined && prefix
+      ? translate(`${prefix}.map.${key}`, label)
+      : (label ?? formatPrimitive(raw));
   }
 
   if (valueType === 'color') {
@@ -137,8 +153,19 @@ function formatFlagValue(
 
 function getFlagLabel(flag: FlagIndex, data: GameData): string {
   const meta = data.flags.byId.get(flag);
-  if (meta?.displayName) return meta.displayName;
+  if (meta?.displayName)
+    return translateGameName(
+      getFlagTranslationKeyPrefix(flag),
+      meta.displayName,
+    );
   return `Flag #${flag}`;
+}
+
+function localizeEntry(
+  keyPrefix: string | undefined,
+  entry: { displayName: string } | undefined,
+) {
+  return entry ? translateGameName(keyPrefix, entry.displayName) : undefined;
 }
 
 function formatItemId(
@@ -190,7 +217,10 @@ function diffParty(
     const a = after[i];
     if (b === a) continue;
     const formatChar = (id: CharacterIndex) =>
-      characterHelpers.getById(id)?.displayName ?? String(id);
+      translateGameName(
+        getCharacterTranslationKeyPrefix(id),
+        characterHelpers.getById(id)?.displayName ?? String(id),
+      );
     pushChange(
       changes,
       `party.${i}`,
@@ -209,7 +239,10 @@ function diffRoom(
 ): DiffEntry[] {
   if (before === after) return [];
   const formatRoom = (id: RoomIndex) => {
-    return data.rooms.byId.get(id)?.displayName ?? `Unknown ${id}`;
+    const room = data.rooms.byId.get(id);
+    return room
+      ? translateGameName(getRoomTranslationKeyPrefix(id), room.displayName)
+      : `Unknown ${id}`;
   };
   return [
     {
@@ -279,14 +312,20 @@ function diffCharacter(
     if (key === 'weapon') {
       label = 'Weapon';
       const resolveWeapon = (id: number) =>
-        data.weapons.byId.get(id)?.displayName;
+        localizeEntry(
+          getWeaponTranslationKeyPrefix(id),
+          data.weapons.byId.get(id),
+        );
 
       beforeVal = formatItemId(b as number, resolveWeapon, WEAPONS.EMPTY);
       afterVal = formatItemId(a as number, resolveWeapon, WEAPONS.EMPTY);
     } else if (key === 'primaryArmor' || key === 'secondaryArmor') {
       label = key === 'primaryArmor' ? 'Primary armor' : 'Secondary armor';
       const resolveArmor = (id: number) =>
-        data.armors.byId.get(id)?.displayName;
+        localizeEntry(
+          getArmorTranslationKeyPrefix(id),
+          data.armors.byId.get(id),
+        );
 
       beforeVal = formatItemId(b as number, resolveArmor, ARMORS.EMPTY);
       afterVal = formatItemId(a as number, resolveArmor, ARMORS.EMPTY);
@@ -312,13 +351,17 @@ function diffCharacter(
     (id) => {
       const entry = data.spells.byId.get(id);
       return entry
-        ? resolveSpellEntry(entry, {
+        ? translateGameName(
+            getSpellTranslationKeyPrefix(id),
+            resolveSpellEntry(entry, {
+              chapter,
+              plot,
+              flags,
+              weapon: after.weapon,
+              armors: [after.primaryArmor, after.secondaryArmor],
+            }).displayName,
             chapter,
-            plot,
-            flags,
-            weapon: after.weapon,
-            armors: [after.primaryArmor, after.secondaryArmor],
-          }).displayName
+          )
         : String(id);
     },
   );
@@ -407,7 +450,10 @@ function diffInventory(
   const children: DiffSection[] = [];
 
   const resolveConsumable = (id: number) =>
-    data.consumables.byId.get(id)?.displayName;
+    localizeEntry(
+      getConsumableTranslationKeyPrefix(id),
+      data.consumables.byId.get(id),
+    );
 
   const groups: {
     id: string;
@@ -431,7 +477,11 @@ function diffInventory(
       resolveName: (id) => {
         const entry = data.keyItems.byId.get(id);
         return entry
-          ? resolveKeyItemEntry(entry, { chapter, plot, flags }).displayName
+          ? translateGameName(
+              getItemTranslationKeyPrefix('keyItem', id),
+              resolveKeyItemEntry(entry, { chapter, plot, flags }).displayName,
+              chapter,
+            )
           : undefined;
       },
     },
@@ -440,14 +490,22 @@ function diffInventory(
       title: 'Weapons',
       key: 'weapons',
       empty: WEAPONS.EMPTY,
-      resolveName: (id) => data.weapons.byId.get(id)?.displayName,
+      resolveName: (id) =>
+        localizeEntry(
+          getWeaponTranslationKeyPrefix(id),
+          data.weapons.byId.get(id),
+        ),
     },
     {
       id: 'armors',
       title: 'Armors',
       key: 'armors',
       empty: ARMORS.EMPTY,
-      resolveName: (id) => data.armors.byId.get(id)?.displayName,
+      resolveName: (id) =>
+        localizeEntry(
+          getArmorTranslationKeyPrefix(id),
+          data.armors.byId.get(id),
+        ),
     },
   ];
 
@@ -525,7 +583,11 @@ function diffLightWorld(
     (id) =>
       formatItemId(
         id,
-        (itemId) => data.lightWorldItems.byId.get(itemId)?.displayName,
+        (itemId) =>
+          localizeEntry(
+            getItemTranslationKeyPrefix('lightWorldItem', itemId),
+            data.lightWorldItems.byId.get(itemId),
+          ),
         LIGHTWORLDITEMS.EMPTY,
       ),
   );
@@ -540,7 +602,11 @@ function diffLightWorld(
     (id) =>
       formatItemId(
         id,
-        (itemId) => data.phoneContacts.byId.get(itemId)?.displayName,
+        (itemId) =>
+          localizeEntry(
+            getItemTranslationKeyPrefix('phoneContact', itemId),
+            data.phoneContacts.byId.get(itemId),
+          ),
         PHONECONTACTS.EMPTY,
       ),
   );

@@ -355,7 +355,7 @@ export function Download({ isOpen, setOpen }: DownloadProps) {
     exportScope === 'set'
       ? exportMode === 'console'
         ? 'deltarune.sav'
-        : `tenna-saves-${exportTimestamp}.zip`
+        : `flowery-saves-${exportTimestamp}.zip`
       : exportMode === 'console'
         ? 'deltarune.sav'
         : pcFileName;

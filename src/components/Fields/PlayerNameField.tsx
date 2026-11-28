@@ -16,11 +16,10 @@ export function PlayerNameField({ id, className }: PlayerNameFieldProps) {
     updateSave((save) => (save.playerName = value));
   }
 
-  const description = `
-  This name is chosen at the beginning of the game. It is referred to as "creator name."
-
-  It's displayed in main menu and save point interface.
-  `;
+  const description = t(
+    'ui.field.playerNameHelp',
+    'This name is chosen at the beginning of the game. It is referred to as "creator name."\n\nIt\'s displayed in main menu and save point interface.',
+  );
 
   return (
     <FieldWrapper

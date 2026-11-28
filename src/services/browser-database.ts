@@ -3,6 +3,7 @@ import { openDB } from 'idb';
 export const SAVES_STORE = 'saves';
 export const EXPORT_DRAFTS_STORE = 'export-drafts';
 
+// Keep the existing database name so upgrades can open locally saved files.
 const DATABASE_NAME = 'tenna';
 const DATABASE_VERSION = 3;
 

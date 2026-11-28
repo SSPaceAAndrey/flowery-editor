@@ -55,7 +55,7 @@ jobs:
               ``,
               block,
               ``,
-              `Available now on the preview instance: https://preview.tennaproject.com`,
+              `Available in the latest preview deployment.`,
               `This will reach the main instance with the next update.`,
             ].join('\n');
 

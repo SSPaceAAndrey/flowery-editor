@@ -16,12 +16,35 @@ import {
 
 const { packageVersion, commitHash, branch } = await getVersion();
 const changelog = await getChangelog();
-await generateSitemap();
-await generateRobots(branch);
+const configuredUrl = process.env.FLOWERY_SITE_URL;
+const siteUrl =
+  branch === 'main' && configuredUrl ? new URL(configuredUrl) : undefined;
+await generateSitemap(siteUrl);
+await generateRobots(branch, siteUrl);
 await generateHeaders(branch);
 
 export default defineConfig({
   plugins: [
+    {
+      name: 'flowery-site-metadata',
+      transformIndexHtml: () => {
+        if (!siteUrl) return [];
+        const homeUrl = new URL('/', siteUrl).href;
+        return [
+          { tag: 'link', attrs: { rel: 'canonical', href: homeUrl } },
+          { tag: 'meta', attrs: { property: 'og:url', content: homeUrl } },
+          { tag: 'meta', attrs: { property: 'twitter:url', content: homeUrl } },
+          {
+            tag: 'link',
+            attrs: {
+              rel: 'sitemap',
+              type: 'application/xml',
+              href: '/sitemap.xml',
+            },
+          },
+        ];
+      },
+    },
     react(),
     babel({
       presets: [reactCompilerPreset()],
@@ -55,10 +78,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       devOptions: { enabled: true },
       manifest: {
-        name: 'Tenna Editor',
-        short_name: 'Tenna Editor',
+        name: 'Flowery Editor',
+        short_name: 'Flowery Editor',
         description: 'An unofficial DELTARUNE Save Editor',
-        theme_color: '#e53170',
+        theme_color: '#f4c552',
         background_color: '#1f1e2a',
         icons: [
           {

@@ -13,7 +13,7 @@ import { InlineGroup } from './InlineGroup';
 import { SaveSelector } from './SaveSelector';
 import { Badge } from './Badge';
 import type { BadgeTone } from './Badge';
-import Tenna from '@assets/tenna.svg?react';
+import FloweryLogo from '@assets/flowery.svg?react';
 import { useKeyboardShortcuts } from '@hooks';
 import { getAppEnvironment } from '@utils';
 import { useTranslation } from '../i18n';
@@ -110,14 +110,14 @@ export function Header() {
 
           <InlineGroup className="hidden sm:flex">
             <div className="flex leading-none justify-center items-center">
-              <div className="tenna-logo w-12 h-12 text-text-2">
-                <Tenna />
+              <div className="flowery-logo w-12 h-12 text-text-2">
+                <FloweryLogo aria-hidden="true" />
               </div>
             </div>
             <div className="flex flex-col m-1">
               <div className="flex items-center gap-2">
                 <h1 className="text-text-1 text-2xl font-bold leading-none text-nowrap hidden sm:block">
-                  TENNA EDITOR
+                  FLOWERY EDITOR
                 </h1>
                 {showEnvBadge && <Badge tone={envTone}>{envLabel}</Badge>}
               </div>

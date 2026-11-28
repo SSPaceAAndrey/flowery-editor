@@ -5,13 +5,15 @@ import { STORE_NAMESPACE } from './schema';
 import { createDebouncedJSONStorage } from 'zustand-debounce';
 import type { DataPack } from '@types';
 import { useDataPacks } from './data-packs';
+import type { RussianGameTranslation } from '../i18n/russian-game-translations';
 
 export const UI_VERSION = 13;
 
-export type UiLocale = 'en' | 'ko' | 'it';
+export type UiLocale = 'en' | 'ko' | 'it' | 'ru';
 
 export interface Ui {
   locale: UiLocale;
+  russianGameTranslation?: RussianGameTranslation;
   devmode: boolean;
   uploadedSaves: number;
   sidebar: {

@@ -1,4 +1,4 @@
-import { writeFile } from 'fs/promises';
+import { rm, writeFile } from 'fs/promises';
 import { resolve } from 'path';
 
 const ROUTES: string[] = [
@@ -32,28 +32,32 @@ const ROUTES: string[] = [
   '/about/attributions',
 ] as const;
 
-const DOMAIN = 'tennaproject.com';
-
-function getRoute(route: string) {
+function getRoute(route: string, siteUrl: URL) {
   return `  <url>
-    <loc>https://${DOMAIN}${route}</loc>
+    <loc>${new URL(route, siteUrl)}</loc>
   </url>
 `;
 }
 
-export async function generateSitemap() {
+export async function generateSitemap(siteUrl?: URL) {
+  const sitemapPath = resolve('public/sitemap.xml');
+  if (!siteUrl) {
+    await rm(sitemapPath, { force: true });
+    return;
+  }
+
   let content = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 `;
 
   for (let i = 0; i < ROUTES.length; i += 1) {
-    content += getRoute(ROUTES[i]);
+    content += getRoute(ROUTES[i], siteUrl);
   }
 
   content += '</urlset>';
 
   try {
-    await writeFile(resolve(resolve(), 'public/sitemap.xml'), content);
+    await writeFile(sitemapPath, content);
   } catch (error) {
     console.error(error);
     throw error;

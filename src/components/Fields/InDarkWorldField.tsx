@@ -16,11 +16,10 @@ export function InDarkWorldField({ id, className }: InDarkWorldFieldProps) {
     setField('inDarkWorld', state);
   }
 
-  const description = `
-  This internal flag is set to "true" when you are in the Dark World.
-
-  For example, it changes how menus are rendered.
-  `;
+  const description = t(
+    'ui.field.inDarkWorldHelp',
+    'This internal flag is set to "true" when you are in the Dark World.\n\nFor example, it changes how menus are rendered.',
+  );
   return (
     <FieldWrapper
       id={id}

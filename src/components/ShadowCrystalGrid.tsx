@@ -192,7 +192,7 @@ export function ShadowCrystalGrid({
       <div className="flex items-center justify-between gap-2">
         <TextLabel>{title}</TextLabel>
         {Object.keys(overrides).length > 0 && (
-          <span className="text-xs text-tenna">* {manualLabel}</span>
+          <span className="text-xs text-editor-neutral">* {manualLabel}</span>
         )}
       </div>
       <ResponsiveTable
@@ -232,7 +232,7 @@ export function ShadowCrystalGrid({
                   >
                     <OutcomeIcon chapter={chapter} outcome={value} />
                     {isManual && (
-                      <span className="absolute right-1 top-0 text-xs text-tenna">
+                      <span className="absolute right-1 top-0 text-xs text-editor-neutral">
                         *
                       </span>
                     )}

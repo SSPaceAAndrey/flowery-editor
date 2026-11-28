@@ -1,3 +1,4 @@
+import { useTranslation } from '@i18n';
 import { Card, Heading, Link, Section } from '@components';
 import Markdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
@@ -12,6 +13,7 @@ export interface ChangelogEntry {
 }
 
 export function AboutChangelog() {
+  const { t } = useTranslation();
   const changelog = __CHANGELOG__ as ChangelogEntry[];
 
   return (
@@ -26,7 +28,11 @@ export function AboutChangelog() {
           <Section key={entry.version} id={entry.version}>
             <Card className="p-6 flex flex-col gap-4">
               <div className="flex items-center justify-between border-b pb-1 border-divider">
-                <Heading level={3}>{entry.version}</Heading>
+                <Heading level={3}>
+                  {entry.version === 'Unreleased'
+                    ? t('ui.changelog.unreleased', 'Unreleased')
+                    : entry.version}
+                </Heading>
                 {entry.date && (
                   <p className="text-text-2 leading-none text-xl font-mono">
                     {entry.date}
@@ -55,7 +61,10 @@ export function AboutChangelog() {
                         ),
                       }}
                     >
-                      {entry.description}
+                      {t(
+                        `changelog.${entry.version}.description`,
+                        entry.description,
+                      )}
                     </Markdown>
                   </div>
                 )}
@@ -68,15 +77,21 @@ export function AboutChangelog() {
                       className="flex flex-col gap-2"
                     >
                       <Heading level={5}>
-                        {scope.at(0)?.toUpperCase() + scope.slice(1)}
+                        {t(
+                          `ui.changelog.${scope}`,
+                          scope.at(0)?.toUpperCase() + scope.slice(1),
+                        )}
                       </Heading>
                       <div className="text-text-2">
-                        {elements.map((element) => {
+                        {elements.map((element, index) => {
                           return (
                             <div key={element} className="flex gap-1">
                               -{' '}
                               <Markdown components={{ a: Link }}>
-                                {element}
+                                {t(
+                                  `changelog.${entry.version}.${scope}.${index}`,
+                                  element,
+                                )}
                               </Markdown>
                             </div>
                           );

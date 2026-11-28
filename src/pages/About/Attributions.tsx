@@ -107,7 +107,7 @@ export function AboutAttributions() {
               </Link>{' '}
               {t(
                 'ui.about.specialThanksJackySuffix',
-                " - for save data research and references that helped with a lot of Tenna Editor's data mapping.",
+                " - for save data research and references that helped with a lot of Flowery Editor's data mapping.",
               )}
             </li>
             <li>

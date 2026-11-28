@@ -50,7 +50,7 @@ export function AboutOverview() {
               <p>
                 {t(
                   'ui.about.cloudflarePrivacy',
-                  'Tenna Editor is hosted on Cloudflare, which may collect some of your personal data.',
+                  'When Flowery Editor is hosted on Cloudflare, the hosting provider may collect some of your personal data.',
                 )}
               </p>
               <Link href="https://www.cloudflare.com/trust-hub/privacy-and-data-protection">
@@ -71,25 +71,20 @@ export function AboutOverview() {
             {formatTranslation(
               t(
                 'ui.about.sourceCodeDescription',
-                'The source code of Tenna Editor is available on {host}',
+                'The source code of Flowery Editor is available on {host}',
               ),
               { host: '' },
             )}
-            <Link href="https://github.com/tennaproject/tenna-editor">
+            <Link href="https://github.com/SSPaceAAndrey/flowery-editor">
               GitHub
             </Link>
           </p>
           <p className="text-text-2">
-            {t(
-              'ui.about.officialInstance',
-              'The official Tenna Editor instance is available at',
-            )}{' '}
-            <Link href="https://tennaproject.com">tennaproject.com</Link>
+            {t('ui.about.forkedFrom', 'This project is a fork of')}{' '}
+            <Link href="https://github.com/tennaproject/tenna-editor">
+              Tenna Editor
+            </Link>
             {'. '}
-            {t(
-              'ui.about.officialInstanceNote',
-              'Copies hosted anywhere else are unofficial and may be outdated.',
-            )}
           </p>
         </Card>
       </Section>

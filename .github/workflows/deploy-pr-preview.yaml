@@ -91,7 +91,7 @@ jobs:
     env:
       CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CF_PROJECT: tenna
+      CF_PROJECT: flowery-editor
       BUILD_DIR: dist
       PR_NUMBER: ${{ needs.resolve.outputs.number }}
       PREVIEW_BRANCH: pr-${{ needs.resolve.outputs.number }}
@@ -120,7 +120,7 @@ jobs:
           DEPLOYMENT_URL: ${{ steps.deploy.outputs['pages-deployment-alias-url'] }}
         with:
           script: |
-            const marker = '<!-- tenna-pr-preview -->';
+            const marker = '<!-- flowery-pr-preview -->';
             const issue_number = Number(process.env.PR_NUMBER);
             const body = [
               marker,

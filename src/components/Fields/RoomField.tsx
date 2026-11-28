@@ -81,9 +81,10 @@ export function RoomField({
 
   const selectedItem = selectItems.find((item) => item.value === room) ?? null;
 
-  const description = `
-  This sets which room the player is currently in when the save is loaded.
-  `;
+  const description = t(
+    'ui.field.roomHelp',
+    'This sets which room the player is currently in when the save is loaded.',
+  );
 
   return (
     <FieldWrapper

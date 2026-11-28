@@ -1,18 +1,10 @@
-![Tenna Editor - An unofficial DELTARUNE Save Editor](/docs/images/banner.svg)
+![Flowery Editor - An unofficial DELTARUNE Save Editor](/docs/images/banner.svg)
 
-**Use it online: [tennaproject.com](https://tennaproject.com)**
-
-## Motivation
-
-The harsh progression in Chapter 3 motivated me to look for a tool for editing saves.
-There is a very popular Spamton Editor out there, which was unavailable when I wanted to use it. After it got back online, it didn't have the features I needed.
-I decided to build an alternative that works like a modern web app and doesn't rely on external servers.
-
-![Overview Tab](/docs/images/promo-1.png)
+Flowery Editor is a fork of [Tenna Editor](https://github.com/tennaproject/tenna-editor).
 
 ## Features
 
-Tenna Editor is a browser-based save editor for DELTARUNE.
+Flowery Editor is a browser-based save editor for DELTARUNE.
 It covers the main save data for Chapters 1-5, including inventory, party stats, equipment, Light World data, recruits, rooms, plot progress, and many story flags.
 Some flag metadata is still incomplete and may change as it gets verified.
 
@@ -47,11 +39,11 @@ Other features:
 
 ## One Editor To Edit Everything
 
-Tenna Editor automatically detects the chapter of your save file when you upload it.
+Flowery Editor automatically detects the chapter of your save file when you upload it.
 It is currently compatible with saves from Chapters 1 to 5.
 
 PC saves (Windows, Mac, and Linux) are the main focus.
-Console saves (Nintendo Switch, PS4, and PS5) are experimental. You have to export `deltarune.sav` from your console yourself, because Tenna Editor can't do that for you.
+Console saves (Nintendo Switch, PS4, and PS5) are experimental. You have to export `deltarune.sav` from your console yourself, because Flowery Editor can't do that for you.
 
 All the saves you make stay in your browser.
 You can give them custom names and switch between them whenever you want.
@@ -64,33 +56,22 @@ _Please back up your original saves before editing them._
 
 ## All Inside Your Browser
 
-Tenna Editor runs entirely in your browser. Your saves are processed on your device and never sent anywhere.
+Flowery Editor runs entirely in your browser. Your saves are processed on your device and never sent anywhere.
 
-You can also install Tenna Editor as an app (PWA) on browsers and devices that support it. It gets its own shortcut and window, and it works offline.
-
-![PWA Window](/docs/images/promo-pwa.png)
+You can also install Flowery Editor as an app (PWA) on browsers and devices that support it. It gets its own shortcut and window, and it works offline.
 
 ## Works Everywhere (almost)
 
-Tenna Editor is mostly designed for widescreen, but it works fine on phones too, with every feature available.
+Flowery Editor is mostly designed for widescreen, but it works fine on phones too, with every feature available.
 
-![Tenna Editor on mobile](/docs/images/promo-mobile.png)
-
-## Name and Design
-
-I really enjoyed the character Tenna while playing Chapter 3.
-Combined with the existence of Spamton Editor, that made naming it after Tenna an instant decision. Spamton and Tenna are closely related characters, as you probably already know.
-
-**You can't get this from an EGG!**
-
-I put a lot of effort into making the layout look distinct and directly inspired by Tenna's colors. The design went through many iterations. I also tried to incorporate additional design elements inspired by Tenna, such as some yellow accents, but they didn’t fit well. I'm not a big fan of designing user interfaces in general, so I welcome any suggestions!
+![Flowery Editor on mobile](/docs/images/promo-mobile.png)
 
 ## Special Thanks
 
 - Toby Fox and the whole team behind DELTARUNE - for creating the game.
 - [Spamton Editor](https://saveeditor.spamton.com) - for being a direct inspiration.
 - [Flowey's Time Machine](https://crumblingstatue.github.io) - for being another inspiration.
-- [Jacky720's "Flowey's Time Machine" fork](https://github.com/Jacky720/FloweysTimeMachine/tree/deltarune) - for save data research and references that helped with a lot of Tenna Editor's data mapping.
+- [Jacky720's "Flowey's Time Machine" fork](https://github.com/Jacky720/FloweysTimeMachine/tree/deltarune) - for save data research and references that helped with a lot of Flowery Editor's data mapping.
 - [DELTARUNE Wiki](https://deltarune.wiki) - for lots of useful information that sped up the process of building this project significantly.
 - [Undertale Mod Tool](https://github.com/UnderminersTeam/UndertaleModTool) - for letting me dig through the game code and assets to understand how things work.
 
@@ -111,6 +92,10 @@ I put a lot of effort into making the layout look distinct and directly inspired
 - [@soulware1](https://github.com/soulware1)
 - [@wryyyong](https://github.com/wryyyong)
 - [@xanderrock98](https://github.com/xanderrock98)
+
+## Russian localization
+
+Choose **Русский** under **Settings → Language**, then choose the game translation separately. All editions listed in the [Cozy Inn comparison table](https://deltarune.cozy-inn.ru/bonus/compare), including English and Japanese, are selectable. Each edition lists its chapter coverage. For a Russian edition, the editor checks the selected translation first and other Russian editions of the same chapter next. The base Russian dictionary fills any remaining gaps.
 
 ## Development
 
@@ -150,6 +135,8 @@ Preview the production build locally (served at `127.0.0.1:4545`):
 bun run preview
 ```
 
+Set `FLOWERY_SITE_URL` to the public origin for production canonical URLs and the sitemap. The Cloudflare production workflow reads it from the repository variables.
+
 ### Contributing
 
 Run linting, format checking, and the type-checked build before submitting changes:
@@ -164,7 +151,7 @@ This project is licensed under the zlib License. See the [LICENSE](./LICENSE) fi
 
 ### Name And Branding Notice
 
-The "Tenna Editor" name, logo, and branding assets are **not** covered by the zlib License and may not be used to brand other instances or derivatives of this project. If you fork or rehost this project, use your own name and branding. See [BRANDING.md](./BRANDING.md) for details.
+See [BRANDING.md](./BRANDING.md) for the original project’s branding notice.
 
 ### DELTARUNE™ Assets Notice
 

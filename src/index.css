@@ -4,77 +4,81 @@
 @custom-variant squeeze (@media (width >= 64rem) and (height >= 780px));
 
 @theme {
-  --color-tenna: oklch(24.169% 0.02276 288.39);
-  --color-tenna-50: oklch(46.914% 0.05537 297.73);
-  --color-tenna-100: oklch(45.65% 0.0524 297.19);
-  --color-tenna-200: oklch(43.144% 0.04797 295.39);
-  --color-tenna-300: oklch(40.524% 0.04707 295.7);
-  --color-tenna-400: oklch(37.94% 0.04254 293.44);
-  --color-tenna-500: oklch(35.414% 0.03805 292.68);
-  --color-tenna-600: oklch(32.502% 0.03528 291.18);
-  --color-tenna-700: oklch(29.873% 0.0306 289.8);
-  --color-tenna-800: oklch(26.931% 0.02772 290.52);
-  --color-tenna-900: oklch(24.169% 0.02276 288.39);
-  --color-tenna-950: oklch(22.84% 0.02116 288.77);
+  --color-editor-neutral: oklch(24.169% 0.02276 288.39);
+  --color-editor-neutral-50: oklch(46.914% 0.05537 297.73);
+  --color-editor-neutral-100: oklch(45.65% 0.0524 297.19);
+  --color-editor-neutral-200: oklch(43.144% 0.04797 295.39);
+  --color-editor-neutral-300: oklch(40.524% 0.04707 295.7);
+  --color-editor-neutral-400: oklch(37.94% 0.04254 293.44);
+  --color-editor-neutral-500: oklch(35.414% 0.03805 292.68);
+  --color-editor-neutral-600: oklch(32.502% 0.03528 291.18);
+  --color-editor-neutral-700: oklch(29.873% 0.0306 289.8);
+  --color-editor-neutral-800: oklch(26.931% 0.02772 290.52);
+  --color-editor-neutral-900: oklch(24.169% 0.02276 288.39);
+  --color-editor-neutral-950: oklch(22.84% 0.02116 288.77);
 
-  --color-surface-1: var(--color-tenna-900); /* main content / panels */
-  --color-surface-2: var(--color-tenna-800); /* containers */
-  --color-surface-3: var(--color-tenna-700); /* raised containers */
-  --color-surface-4: var(--color-tenna-600); /* highest neutral layer */
+  --color-surface-1: var(
+    --color-editor-neutral-900
+  ); /* main content / panels */
+  --color-surface-2: var(--color-editor-neutral-800); /* containers */
+  --color-surface-3: var(--color-editor-neutral-700); /* raised containers */
+  --color-surface-4: var(
+    --color-editor-neutral-600
+  ); /* highest neutral layer */
 
   --surface-hover-mix: 50%;
   --surface-active-mix: 30%;
 
   --color-surface-1-hover: color-mix(
     in oklch,
-    var(--color-tenna-900) var(--surface-hover-mix),
-    var(--color-tenna-800)
+    var(--color-editor-neutral-900) var(--surface-hover-mix),
+    var(--color-editor-neutral-800)
   );
   --color-surface-1-active: color-mix(
     in oklch,
-    var(--color-tenna-900) var(--surface-active-mix),
-    var(--color-tenna-700)
+    var(--color-editor-neutral-900) var(--surface-active-mix),
+    var(--color-editor-neutral-700)
   ); /* jump two steps */
   --color-surface-2-hover: color-mix(
     in oklch,
-    var(--color-tenna-800) var(--surface-hover-mix),
-    var(--color-tenna-700)
+    var(--color-editor-neutral-800) var(--surface-hover-mix),
+    var(--color-editor-neutral-700)
   );
   --color-surface-2-active: color-mix(
     in oklch,
-    var(--color-tenna-800) var(--surface-active-mix),
-    var(--color-tenna-600)
+    var(--color-editor-neutral-800) var(--surface-active-mix),
+    var(--color-editor-neutral-600)
   );
   --color-surface-3-hover: color-mix(
     in oklch,
-    var(--color-tenna-700) var(--surface-hover-mix),
-    var(--color-tenna-600)
+    var(--color-editor-neutral-700) var(--surface-hover-mix),
+    var(--color-editor-neutral-600)
   );
   --color-surface-3-active: color-mix(
     in oklch,
-    var(--color-tenna-700) var(--surface-active-mix),
-    var(--color-tenna-500)
+    var(--color-editor-neutral-700) var(--surface-active-mix),
+    var(--color-editor-neutral-500)
   );
   --color-surface-4-hover: color-mix(
     in oklch,
-    var(--color-tenna-600) var(--surface-hover-mix),
-    var(--color-tenna-500)
+    var(--color-editor-neutral-600) var(--surface-hover-mix),
+    var(--color-editor-neutral-500)
   );
   --color-surface-4-active: color-mix(
     in oklch,
-    var(--color-tenna-600) var(--surface-active-mix),
-    var(--color-tenna-400)
+    var(--color-editor-neutral-600) var(--surface-active-mix),
+    var(--color-editor-neutral-400)
   );
 
   --color-border: color-mix(
     in oklch,
-    var(--color-tenna-700) 65%,
-    var(--color-tenna-600)
+    var(--color-editor-neutral-700) 65%,
+    var(--color-editor-neutral-600)
   );
   --color-divider: color-mix(
     in oklch,
-    var(--color-tenna-700) 65%,
-    var(--color-tenna-500)
+    var(--color-editor-neutral-700) 65%,
+    var(--color-editor-neutral-500)
   );
   --color-overlay: oklch(0% 0 0 / 0.5);
 
@@ -82,7 +86,7 @@
   --color-text-2: oklch(75% 0.004 260); /* secondary */
   --color-text-3: oklch(52% 0.004 260); /* muted/disabled */
 
-  --color-red: #e53170; /* tenna */
+  --color-red: #e53170;
   --color-red-hover: #e7437d;
   --color-red-active: #e31f63;
   --color-red-soft: #e6337129; /* 16% alpha */
@@ -117,10 +121,15 @@
   --color-frost-active: #8ad8fa;
   --color-frost-soft: #9fe0fb29; /* 16% alpha */
 
-  --color-accent: var(--color-red);
-  --color-accent-hover: var(--color-red-hover);
-  --color-accent-active: var(--color-red-active);
-  --color-on-accent: var(--color-text-1);
+  --color-gold: #f4c552;
+  --color-gold-hover: #ffda73;
+  --color-gold-active: #deb03b;
+  --color-gold-soft: #f4c55229;
+
+  --color-accent: var(--color-gold);
+  --color-accent-hover: var(--color-gold-hover);
+  --color-accent-active: var(--color-gold-active);
+  --color-on-accent: var(--color-editor-neutral-950);
 
   --color-danger: var(--color-red);
   --color-danger-hover: var(--color-red-hover);
@@ -150,15 +159,19 @@
 }
 
 /* Weird Route saves: phase 1-2 recolor the logo, phase 3+ the whole accent */
-:root[data-side-b] .tenna-logo path {
-  fill: var(--color-frost);
+:root[data-side-b] .flowery-logo {
+  --color-logo: var(--color-frost);
 }
 
 :root[data-side-b='full'] {
   --color-accent: var(--color-frost);
   --color-accent-hover: var(--color-frost-hover);
   --color-accent-active: var(--color-frost-active);
-  --color-on-accent: var(--color-tenna-950);
+  --color-on-accent: var(--color-editor-neutral-950);
+}
+
+:root[data-locale='ru'] {
+  --font-sans: 'Pixel Operator', Arial, sans-serif;
 }
 
 :root[data-locale='ko'] {
@@ -279,7 +292,8 @@
 @layer base {
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-tenna-600) var(--color-tenna-800);
+    scrollbar-color: var(--color-editor-neutral-600)
+      var(--color-editor-neutral-800);
   }
 
   ::-webkit-scrollbar {
@@ -288,25 +302,25 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-tenna-800);
+    background: var(--color-editor-neutral-800);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-tenna-600);
-    border: 2px solid var(--color-tenna-800);
+    background: var(--color-editor-neutral-600);
+    border: 2px solid var(--color-editor-neutral-800);
     transition: background-color 0.2s ease;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-tenna-500);
+    background: var(--color-editor-neutral-500);
   }
 
   ::-webkit-scrollbar-thumb:active {
-    background: var(--color-tenna-400);
+    background: var(--color-editor-neutral-400);
   }
 
   ::-webkit-scrollbar-corner {
-    background: var(--color-tenna-800);
+    background: var(--color-editor-neutral-800);
   }
 
   input[type='number']::-webkit-outer-spin-button,
@@ -354,12 +368,16 @@
   }
 
   .scrollbar-auto::-webkit-scrollbar-thumb {
-    background: color-mix(in oklch, var(--color-tenna-600) 70%, transparent);
+    background: color-mix(
+      in oklch,
+      var(--color-editor-neutral-600) 70%,
+      transparent
+    );
     border: none;
   }
 
   .scrollbar-auto::-webkit-scrollbar-thumb:hover {
-    background: var(--color-tenna-600);
+    background: var(--color-editor-neutral-600);
   }
 
   em {

@@ -21,7 +21,7 @@ export function HomeWelcome() {
             <p>
               {t(
                 'ui.home.welcomeDescription',
-                'Tenna Editor is a powerful tool for editing DELTARUNE save files.',
+                'Flowery Editor is a powerful tool for editing DELTARUNE save files.',
               )}
             </p>
             <p>
@@ -133,7 +133,7 @@ export function HomeWelcome() {
             <p>
               {t(
                 'ui.home.compatibilityDescription',
-                'Tenna Editor is compatible with DELTARUNE Chapter 1-5 save files from PC platforms and already-exported console save containers.',
+                'Flowery Editor is compatible with DELTARUNE Chapter 1-5 save files from PC platforms and already-exported console save containers.',
               )}
             </p>
             <ul className="list-disc pl-5">
@@ -150,7 +150,7 @@ export function HomeWelcome() {
               {formatTranslation(
                 t(
                   'ui.home.consoleCompatibilityDescription',
-                  'Console save containers (Nintendo Switch, PS4, PS5) are experimental and require an already-exported {fileName}. Tenna Editor cannot extract or restore saves on hardware.',
+                  'Console save containers (Nintendo Switch, PS4, PS5) are experimental and require an already-exported {fileName}. Flowery Editor cannot extract or restore saves on hardware.',
                 ),
                 { fileName: 'deltarune.sav' },
               )}

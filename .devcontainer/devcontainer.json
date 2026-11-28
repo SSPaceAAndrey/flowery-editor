@@ -1,5 +1,5 @@
 {
-  "name": "Tenna Editor",
+  "name": "Flowery Editor",
   "build": {
     "dockerfile": "Dockerfile",
     "args": {

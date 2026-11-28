@@ -7,6 +7,7 @@ import {
   Section,
   Card,
   Heading,
+  Link,
   Button,
   Select,
   type SelectItem,
@@ -16,6 +17,7 @@ import { toast } from '@services';
 import { useEffect, useRef, useState } from 'react';
 import FlagKr from '@assets/flags/flag-kr.png';
 import FlagUs from '@assets/flags/flag-us.png';
+import FlagRu from '@assets/flags/flag-ru.svg';
 import FlagIt from '@assets/flags/flag-it.png';
 import {
   SUPPORTED_LOCALES,
@@ -26,6 +28,10 @@ import {
   useTranslation,
   type Locale,
 } from '../../i18n';
+import {
+  RUSSIAN_GAME_TRANSLATIONS,
+  isRussianGameTranslation,
+} from '../../i18n/russian-game-translations';
 import { DataPacks } from './DataPacks';
 
 function getLanguageOptions(showStats: boolean): SelectItem[] {
@@ -44,6 +50,7 @@ const FLAG_ASSETS = {
   us: FlagUs,
   kr: FlagKr,
   it: FlagIt,
+  ru: FlagRu,
 };
 
 function LocaleFlag({ country }: { country: keyof typeof FLAG_ASSETS }) {
@@ -56,8 +63,35 @@ function LocaleFlag({ country }: { country: keyof typeof FLAG_ASSETS }) {
   );
 }
 
+const chapters = [1, 2, 3, 4, 5];
+const gameTranslationOptions = Object.entries(RUSSIAN_GAME_TRANSLATIONS).map(
+  ([id, translation]) => {
+    const available: readonly number[] = translation.chapters;
+    const missingChapters = chapters.filter(
+      (chapter) => !available.includes(chapter),
+    );
+    return {
+      id,
+      label: translation.name,
+      missingChapters,
+      trailing:
+        missingChapters.length > 0
+          ? `Нет глав: ${missingChapters.join(', ')}`
+          : undefined,
+    };
+  },
+);
+
 export function SettingsRoot() {
   const { locale, t } = useTranslation();
+  const storedGameTranslation = useUi((s) => s.ui.russianGameTranslation);
+  const gameTranslation = isRussianGameTranslation(storedGameTranslation)
+    ? storedGameTranslation
+    : 'basic';
+  const selectedGameTranslation = gameTranslationOptions.find(
+    (option) => option.id === gameTranslation,
+  );
+  const missingChapters = selectedGameTranslation?.missingChapters ?? [];
   const devmode = useUi((s) => s.ui.devmode);
   const soundEnabled = useUi((s) => s.ui.sound.enabled);
   const betterSaves = useUi((s) => s.ui.mods.betterSaves);
@@ -123,6 +157,7 @@ export function SettingsRoot() {
               </p>
               <Select
                 items={languageOptions}
+                label={t('ui.settings.language', 'Language')}
                 placeholder={t(
                   'ui.settings.languagePlaceholder',
                   'Select language...',
@@ -139,6 +174,40 @@ export function SettingsRoot() {
               />
             </Card>
           </Section>
+
+          {locale === 'ru' && (
+            <Section id="russian-game-translation">
+              <Card className="flex flex-col gap-3 p-6">
+                <Heading level={3}>Перевод игры</Heading>
+                <p className="text-text-2 text-sm">
+                  В списке все варианты из таблицы Cozy Inn. Для русских
+                  переводов редактор сначала ищет строку в выбранном варианте,
+                  затем в других переводах той же главы. Если совпадений нет,
+                  используется базовый текст редактора.
+                </p>
+                <Select
+                  items={gameTranslationOptions}
+                  label="Перевод игры"
+                  selectedItem={selectedGameTranslation}
+                  defaultSelectedItem={selectedGameTranslation}
+                  onSelectionChange={(item) => {
+                    const id = item?.id;
+                    if (isRussianGameTranslation(id)) {
+                      updateUi((ui) => (ui.russianGameTranslation = id));
+                    }
+                  }}
+                />
+                <p className="text-text-2 text-sm" aria-live="polite">
+                  {missingChapters.length > 0
+                    ? `Нет перевода для глав: ${missingChapters.join(', ')}.`
+                    : 'Перевод доступен для всех пяти глав.'}
+                </p>
+                <Link href="https://deltarune.cozy-inn.ru/bonus/compare">
+                  Таблица переводов Cozy Inn
+                </Link>
+              </Card>
+            </Section>
+          )}
 
           <Section id="sound">
             <Card className="flex flex-col gap-3 p-6">

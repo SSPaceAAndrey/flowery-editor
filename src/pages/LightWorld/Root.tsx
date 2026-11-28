@@ -55,7 +55,7 @@ export function LightWorldRoot() {
                     THEME.text,
                   )}
                 >
-                  Kris
+                  {t('characters.KRIS.displayName', 'Kris')}
                 </Heading>
               </div>
               <Heading level={5} className="whitespace-nowrap lg:text-xl">

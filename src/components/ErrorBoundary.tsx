@@ -1,3 +1,4 @@
+import { translate } from '@i18n';
 import { Component } from 'react';
 import ReloadIcon from '@assets/icons/reload.svg?react';
 import type { ErrorInfo, ReactNode } from 'react';
@@ -45,10 +46,13 @@ export class ErrorBoundary extends Component<
         <div className="bg-surface-2 border border-border p-8 flex flex-col items-center gap-5 max-w-md w-full">
           <div className="flex flex-col items-center gap-1 text-center">
             <h1 className="text-text-1 text-2xl font-bold">
-              Something went wrong
+              {translate('ui.error.title', 'Something went wrong')}
             </h1>
             <p className="text-text-2 text-sm">
-              An unexpected error occurred. Try reloading the page.
+              {translate(
+                'ui.error.description',
+                'An unexpected error occurred. Try reloading the page.',
+              )}
             </p>
           </div>
 
@@ -63,7 +67,7 @@ export class ErrorBoundary extends Component<
             icon={<ReloadIcon />}
             onClick={() => window.location.reload()}
           >
-            Reload
+            {translate('ui.error.reload', 'Reload')}
           </Button>
         </div>
       </div>
