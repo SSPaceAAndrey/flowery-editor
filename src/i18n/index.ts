@@ -877,11 +877,14 @@ export function translateGameName(
 
 export async function loadLocale(locale: Locale) {
   if (locale === 'en' || TRANSLATIONS[locale]) return;
-  const [dictionary, gameTerms] = await Promise.all([
+  const [dictionary, gameTerms, commonGameTerms] = await Promise.all([
     LOCALE_LOADERS[locale](),
     locale === 'ru' ? import('./locales/ru-game.json') : undefined,
+    locale === 'ru' ? import('./locales/ru-game-common.json') : undefined,
   ]);
-  if (gameTerms) russianGameTerms = gameTerms.default;
+  if (gameTerms && commonGameTerms) {
+    russianGameTerms = { ...gameTerms.default, basic: commonGameTerms.default };
+  }
   TRANSLATIONS[locale] = dictionary.default;
 }
 

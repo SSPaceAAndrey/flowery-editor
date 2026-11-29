@@ -95,7 +95,7 @@ Flowery Editor is mostly designed for widescreen, but it works fine on phones to
 
 ## Russian localization
 
-Choose **Русский** under **Settings → Language**, then choose the game translation separately. All editions listed in the [Cozy Inn comparison table](https://deltarune.cozy-inn.ru/bonus/compare), including English and Japanese, are selectable. Each edition lists its chapter coverage. For a Russian edition, the editor checks the selected translation first and other Russian editions of the same chapter next. Shared game names can also be reused from another chapter when the English name is identical. The base Russian dictionary fills any remaining gaps.
+Choose **Русский** under **Settings → Language**, then choose the game translation separately. All editions listed in the [Cozy Inn comparison table](https://deltarune.cozy-inn.ru/bonus/compare), including English and Japanese, are selectable. Each edition lists its chapter coverage. For a Russian edition, the editor checks the selected translation first and other Russian editions of the same chapter next. Shared game names can also be reused from another chapter when the English name is identical. When an editor label has no full match in the table, it reuses recognized game terminology from the selected translation and preserves the Russian wording around it. The base Russian dictionary fills any remaining gaps.
 
 ## Development
 
