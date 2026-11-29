@@ -146,6 +146,12 @@ export function AboutAttributions() {
                 dafont.com/pixel-operator
               </Link>
             </li>
+            <li className="text-text-2">
+              {t(
+                'ui.about.determinationSansRus',
+                'Determination Sans Rus uses 8-bit Operator by Grand Chaos Productions, based on a spritesheet by Leafia_Barrett and modified by theFIZZYnator.',
+              )}
+            </li>
           </ul>
         </Card>
       </Section>

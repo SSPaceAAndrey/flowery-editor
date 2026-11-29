@@ -72,7 +72,7 @@ export default defineConfig({
       include: '**/*.svg?react',
     }),
     VitePWA({
-      includeAssets: fg.sync('**/*.{png,svg,ico,txt,woff,woff2}', {
+      includeAssets: fg.sync('**/*.{png,svg,ico,txt,woff,woff2,ttf}', {
         cwd: resolve(__dirname, 'public'),
       }),
       registerType: 'autoUpdate',

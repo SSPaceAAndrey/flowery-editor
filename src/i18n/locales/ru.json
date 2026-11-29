@@ -8095,5 +8095,6 @@
   "ui.devtools.divider": "Разделитель",
   "ui.devtools.overlay": "Затемнение",
   "ui.devtools.background-content": "Содержимое под затемнением",
-  "ui.devtools.colors": "Цвета"
+  "ui.devtools.colors": "Цвета",
+  "ui.about.determinationSansRus": "Determination Sans Rus основан на 8-bit Operator от Grand Chaos Productions. В шрифте использованы спрайты Leafia_Barrett и доработки theFIZZYnator."
 }

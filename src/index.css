@@ -171,7 +171,9 @@
 }
 
 :root[data-locale='ru'] {
-  --font-sans: 'Pixel Operator', Arial, sans-serif;
+  --font-sans: 'Determination Sans Rus', 'Pixel Operator', Arial, sans-serif;
+  --font-mono: 'Determination Sans Rus', 'Pixel Operator Mono', monospace;
+  --font-mono-8: 'Determination Sans Rus', 'Pixel Operator Mono 8', monospace;
 }
 
 :root[data-locale='ko'] {
@@ -226,6 +228,15 @@
   font-weight: bold;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Determination Sans Rus';
+  src: url('/fonts/ru/DeterminationSansRus.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-052F;
 }
 
 @font-face {
