@@ -72,6 +72,12 @@ type GameTranslations = Partial<
   Record<RussianGameTranslation, Partial<Record<number, TranslationDictionary>>>
 >;
 let russianGameTerms: GameTranslations = {};
+let exactRussianGameTerms: {
+  sources: Record<string, readonly string[] | boolean>;
+  editions: GameTranslations;
+} = { sources: {}, editions: {} };
+const GAME_TRANSLATION_KEY =
+  /^(items|characters|characterTitles|enemies|rooms|spells|chapters|equipmentAbilities)\./;
 
 const TRANSLATIONS: Partial<Record<LoadableLocale, TranslationDictionary>> = {};
 
@@ -846,19 +852,32 @@ export function translate(
   const edition = isRussianGameTranslation(gameTranslation)
     ? gameTranslation
     : 'basic';
+  const gameKey = GAME_TRANSLATION_KEY.test(key);
+  const original = fallback.trim();
+  const { sources, editions } = exactRussianGameTerms;
+  const source = Object.hasOwn(sources, original)
+    ? sources[original]
+    : undefined;
+  const exact =
+    source === true ? gameKey : Array.isArray(source) && source.includes(key);
+  const exactTerm = exact
+    ? editions[edition]?.[chapter]?.[original]
+    : undefined;
+  if (exactTerm !== undefined) return exactTerm;
+
+  const foreignEdition = edition === 'English' || edition === 'Japanese';
+  const exactCommon = exact ? editions.basic?.[chapter]?.[original] : undefined;
+  if (source === true && exactCommon !== undefined) {
+    return foreignEdition ? fallback : exactCommon;
+  }
+
   const gameTerm = russianGameTerms[edition]?.[chapter]?.[key];
   if (gameTerm !== undefined) return gameTerm;
 
-  if (edition === 'English' || edition === 'Japanese') {
-    if (
-      /^(items|characters|characterTitles|enemies|rooms|spells|chapters|equipmentAbilities)\./.test(
-        key,
-      )
-    ) {
-      return fallback;
-    }
+  if (foreignEdition) {
+    if (gameKey) return fallback;
   } else {
-    const tableTerm = russianGameTerms.basic?.[chapter]?.[key];
+    const tableTerm = exactCommon ?? russianGameTerms.basic?.[chapter]?.[key];
     if (tableTerm !== undefined) return tableTerm;
   }
 
@@ -877,14 +896,17 @@ export function translateGameName(
 
 export async function loadLocale(locale: Locale) {
   if (locale === 'en' || TRANSLATIONS[locale]) return;
-  const [dictionary, gameTerms, commonGameTerms] = await Promise.all([
-    LOCALE_LOADERS[locale](),
-    locale === 'ru' ? import('./locales/ru-game.json') : undefined,
-    locale === 'ru' ? import('./locales/ru-game-common.json') : undefined,
-  ]);
+  const [dictionary, gameTerms, commonGameTerms, exactTerms] =
+    await Promise.all([
+      LOCALE_LOADERS[locale](),
+      locale === 'ru' ? import('./locales/ru-game.json') : undefined,
+      locale === 'ru' ? import('./locales/ru-game-common.json') : undefined,
+      locale === 'ru' ? import('./locales/ru-game-exact.json') : undefined,
+    ]);
   if (gameTerms && commonGameTerms) {
     russianGameTerms = { ...gameTerms.default, basic: commonGameTerms.default };
   }
+  if (exactTerms) exactRussianGameTerms = exactTerms.default;
   TRANSLATIONS[locale] = dictionary.default;
 }
 
