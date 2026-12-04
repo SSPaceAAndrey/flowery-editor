@@ -72,6 +72,7 @@ type GameTranslations = Partial<
   Record<RussianGameTranslation, Partial<Record<number, TranslationDictionary>>>
 >;
 let russianGameTerms: GameTranslations = {};
+let russianGameWords: GameTranslations = {};
 let exactRussianGameTerms: {
   sources: Record<string, readonly string[] | boolean>;
   editions: GameTranslations;
@@ -871,6 +872,13 @@ export function translate(
     return foreignEdition ? fallback : exactCommon;
   }
 
+  if (!foreignEdition) {
+    const words =
+      russianGameWords[edition]?.[chapter] ?? russianGameWords.basic?.[chapter];
+    const wordTerm = words?.[key];
+    if (wordTerm !== undefined) return wordTerm;
+  }
+
   const gameTerm = russianGameTerms[edition]?.[chapter]?.[key];
   if (gameTerm !== undefined) return gameTerm;
 
@@ -896,17 +904,19 @@ export function translateGameName(
 
 export async function loadLocale(locale: Locale) {
   if (locale === 'en' || TRANSLATIONS[locale]) return;
-  const [dictionary, gameTerms, commonGameTerms, exactTerms] =
+  const [dictionary, gameTerms, commonGameTerms, exactTerms, wordTerms] =
     await Promise.all([
       LOCALE_LOADERS[locale](),
       locale === 'ru' ? import('./locales/ru-game.json') : undefined,
       locale === 'ru' ? import('./locales/ru-game-common.json') : undefined,
       locale === 'ru' ? import('./locales/ru-game-exact.json') : undefined,
+      locale === 'ru' ? import('./locales/ru-game-words.json') : undefined,
     ]);
   if (gameTerms && commonGameTerms) {
     russianGameTerms = { ...gameTerms.default, basic: commonGameTerms.default };
   }
   if (exactTerms) exactRussianGameTerms = exactTerms.default;
+  if (wordTerms) russianGameWords = wordTerms.default;
   TRANSLATIONS[locale] = dictionary.default;
 }
 
