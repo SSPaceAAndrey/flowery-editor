@@ -827,10 +827,7 @@
       "items.armors.MANNEQUIN.displayName",
       "items.consumables.MANNEQUIN.displayName"
     ],
-    "Manual": [
-      "items.consumables.MANUAL.displayName",
-      "ui.download.historyManual"
-    ],
+    "Manual": ["items.consumables.MANUAL.displayName"],
     "Many different skills.\nIt has nothing to do with magic.": true,
     "Noelle's House": [
       "rooms.LW_NOELLEHOUSE_KITCHEN.displayName",

@@ -851,13 +851,27 @@ export function translate(
   locale: Locale = useUi.getState().ui.locale,
   chapter: number = useSave.getState().save?.meta.chapter ?? 1,
   gameTranslation = useUi.getState().ui.russianGameTranslation ?? 'basic',
-) {
+): string {
   if (locale === 'en') return fallback;
   if (locale !== 'ru') return TRANSLATIONS[locale]?.[key] ?? fallback;
 
   const edition = isRussianGameTranslation(gameTranslation)
     ? gameTranslation
     : 'basic';
+  if (key.startsWith('flags.') && fallback === 'Spared (includes SnowGrave)') {
+    const template = TRANSLATIONS.ru?.[key];
+    if (template) {
+      return formatTranslation(template, {
+        spell: translate(
+          'spells.SNOWGRAVE.displayName',
+          'SnowGrave',
+          locale,
+          chapter,
+          edition,
+        ),
+      });
+    }
+  }
   const gameKey = GAME_TRANSLATION_KEY.test(key);
   const original = fallback.trim();
   const { sources, editions } = exactRussianGameTerms;

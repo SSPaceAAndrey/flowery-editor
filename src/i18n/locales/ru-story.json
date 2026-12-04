@@ -1,6 +1,5 @@
 {
   "flags.ATE_MOSS_CH1.displayName": "Съел мох",
-  "flags.FLOWERYFIGHT_TRIAL.displayName": "Испытание Фловери",
   "flags.KNOCK_YOU_DOWN_HARD_HISCORE.displayName": "Knock You Down!! — рекорд на высокой сложности",
   "flags.MOSS_OUTCOME_CH4.displayName": "Мох",
   "flags.MOSS_TROPHY.displayName": "Осмотр трофея за мох",
@@ -16,7 +15,6 @@
   "flags.THRASH_MACHINE_SHOE.map.2": "Гусеницы",
   "flags.THRASH_MACHINE_SHOE_COLOR.description": "Цвет ходовой части Взбучмашины.",
   "flags.THRASH_MACHINE_SHOE_COLOR.displayName": "Цвет ходовой части",
-  "flags.TIMES_HURT_FLOWERY.displayName": "Сколько раз Фловери получил урон",
   "flags.TV_TIME_HARD_HISCORE.displayName": "«Время ТВ!» — рекорд на высокой сложности",
   "flags.VESSEL_BLOOD.displayName": "Группа крови",
   "flags.VESSEL_BODY.description": "Верх одежды сосуда.",
@@ -42,7 +40,6 @@
   "flags.VESSEL_HONEST.displayName": "Честность ответа",
   "flags.VESSEL_LEGS.description": "Низ одежды сосуда.",
   "flags.VESSEL_SEIZURE.displayName": "Согласие на боль и судороги",
-  "flags.WATCHED_FLOWERY_ASGORE_FISHING.displayName": "Рыбалка Фловери и Асгора",
   "storySections.1.beginning-to-forest.dark-world-entrance.title": "Вход в Тёмный мир",
   "storySections.1.beginning-to-forest.great-board.title": "Большое игровое поле",
   "storySections.1.beginning-to-forest.jigsaw-joe.title": "Уроки Джигсо Джо",
