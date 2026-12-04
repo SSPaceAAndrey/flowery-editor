@@ -1,3 +1,4 @@
+import { createContext, use } from 'react';
 import { useSave, useUi, type UiLocale } from '@store';
 import {
   ARMORS,
@@ -73,6 +74,10 @@ type GameTranslations = Partial<
 >;
 let russianGameTerms: GameTranslations = {};
 let russianGameWords: GameTranslations = {};
+let russianStory: TranslationDictionary = {};
+export const StoryTranslationChapterContext = createContext<number | null>(
+  null,
+);
 let exactRussianGameTerms: {
   sources: Record<string, readonly string[] | boolean>;
   editions: GameTranslations;
@@ -904,19 +909,27 @@ export function translateGameName(
 
 export async function loadLocale(locale: Locale) {
   if (locale === 'en' || TRANSLATIONS[locale]) return;
-  const [dictionary, gameTerms, commonGameTerms, exactTerms, wordTerms] =
-    await Promise.all([
-      LOCALE_LOADERS[locale](),
-      locale === 'ru' ? import('./locales/ru-game.json') : undefined,
-      locale === 'ru' ? import('./locales/ru-game-common.json') : undefined,
-      locale === 'ru' ? import('./locales/ru-game-exact.json') : undefined,
-      locale === 'ru' ? import('./locales/ru-game-words.json') : undefined,
-    ]);
+  const [
+    dictionary,
+    gameTerms,
+    commonGameTerms,
+    exactTerms,
+    wordTerms,
+    storyTerms,
+  ] = await Promise.all([
+    LOCALE_LOADERS[locale](),
+    locale === 'ru' ? import('./locales/ru-game.json') : undefined,
+    locale === 'ru' ? import('./locales/ru-game-common.json') : undefined,
+    locale === 'ru' ? import('./locales/ru-game-exact.json') : undefined,
+    locale === 'ru' ? import('./locales/ru-game-words.json') : undefined,
+    locale === 'ru' ? import('./locales/ru-story.json') : undefined,
+  ]);
   if (gameTerms && commonGameTerms) {
     russianGameTerms = { ...gameTerms.default, basic: commonGameTerms.default };
   }
   if (exactTerms) exactRussianGameTerms = exactTerms.default;
   if (wordTerms) russianGameWords = wordTerms.default;
+  if (storyTerms) russianStory = storyTerms.default;
   TRANSLATIONS[locale] = dictionary.default;
 }
 
@@ -935,11 +948,16 @@ export function formatTranslation(template: string, values: TranslationValues) {
 export function useTranslation() {
   const locale = useUi((s) => s.ui.locale);
   const gameTranslation = useUi((s) => s.ui.russianGameTranslation ?? 'basic');
-  const chapter = useSave((s) => s.save?.meta.chapter ?? 1);
+  const saveChapter = useSave((s) => s.save?.meta.chapter ?? 1);
+  const storyChapter = use(StoryTranslationChapterContext);
+  const chapter = storyChapter ?? saveChapter;
 
   return {
     locale,
     t: (key: string, fallback: string) =>
+      (locale === 'ru' && (storyChapter !== null || key.startsWith('ui.story.'))
+        ? russianStory[key]
+        : undefined) ??
       translate(key, fallback, locale, chapter, gameTranslation),
   };
 }
